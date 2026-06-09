@@ -10,6 +10,8 @@
 #include <QVariantMap>
 #include <unistd.h>
 
+// #define USE_ROBOCUP
+
 class MouseInteractorStyle : public vtkInteractorStyleTerrain
 {
 public:
@@ -104,7 +106,11 @@ FieldWidget3D::FieldWidget3D(QWidget *parent) :
     QVTKWidget(parent)
 {
     ConfigXML config;
+#if defined(USE_ROBOCUP)
     if( config.parse("../config/field.conf.xml") == false )
+#else
+    if( config.parse("../config/field-kri.conf.xml") == false )
+#endif
     {
         cerr << "ERROR " << endl;
         exit(1);
@@ -166,7 +172,13 @@ void FieldWidget3D::initAll()
 
     // Camera properties
     camera = vtkCamera::New();
+
+#if defined(USE_ROBOCUP)
     camera->SetPosition(_FIELD_WIDTH, 0, 22);
+#else
+    camera->SetPosition(_FIELD_WIDTH, 0, 16);
+#endif
+
     camera->SetFocalPoint(0, 0, -2);
     camera->SetViewUp(0,0,1);
     renderer->SetActiveCamera(camera);
