@@ -11,6 +11,18 @@ services:
       - ~/.Xauthority:/home/refbox/.Xauthority:ro   # Mount the token from the host
     network_mode: host
 
+  msl-referee-client:
+    build: ./RefereeClient
+    container_name: msl_referee_client
+    stop_grace_period: 0s   # Force immediate stop
+    environment:
+      - DISPLAY=$DISPLAY
+      - XAUTHORITY=/home/refbox/.Xauthority   # Tell the container where the token is
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ~/.Xauthority:/home/refbox/.Xauthority:ro   # Mount the token from the host
+    network_mode: host
+
   msl-audience-client:
     build: ./AudienceClient   # Points to the directory where your new Dockerfile lives
     container_name: msl_audience_client

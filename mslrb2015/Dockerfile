@@ -31,10 +31,10 @@ RUN wget https://github.com/processing/processing/releases/download/processing-0
     mv processing-3.5.4 processing
 
 ENV PATH="/home/refbox/processing:${PATH}"
-COPY . /home/refbox/RefBox
+COPY . /home/refbox/mslrb2015
 RUN chown -R refbox:refbox /home/refbox
 
 USER refbox
 EXPOSE 28097 12345
 
-CMD ["processing-java", "--sketch=/home/refbox/RefBox/mslrb2015", "--output=/home/refbox/output", "--force", "--run"]
+CMD ["processing-java", "--sketch=/home/refbox/mslrb2015", "--output=/home/refbox/output", "--force", "--run"]
