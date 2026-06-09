@@ -1,0 +1,26 @@
+services:
+  msl-refbox:
+    build: ./mslrb2015
+    container_name: msl_refbox
+    stop_grace_period: 0s   # Force immediate stop
+    environment:
+      - DISPLAY=$DISPLAY
+      - XAUTHORITY=/home/refbox/.Xauthority   # Tell the container where the token is
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ~/.Xauthority:/home/refbox/.Xauthority:ro   # Mount the token from the host
+    network_mode: host
+
+  msl-audience-client:
+    build: ./AudienceClient   # Points to the directory where your new Dockerfile lives
+    container_name: msl_audience_client
+    stop_grace_period: 0s     # Kept the instant-stop trick!
+    ipc: host  # <--- Allows X11 shared memory to work across the container boundary
+    environment:
+      - DISPLAY=$DISPLAY
+      - LC_NUMERIC=C          # Ensuring the OBJ models load correctly per the README
+      - QT_X11_NO_MITSHM=1       # <--- Tells Qt not to use the broken MIT-SHM extension
+      - LIBGL_ALWAYS_SOFTWARE=1  # <--- Forces software rendering so it stops looking for your modern GPU
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    network_mode: host
